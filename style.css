@@ -1,104 +1,224 @@
+/* Configurações Globais e Rolagem Suave */
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px; /* Evita que o topo do cardápio fique escondido */
+    scroll-padding-top: 90px;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background: #f5f1ea;
-    color: #333;
+    background: #fdfaf6;
+    color: #4a3b32;
 }
 
+/* 1. Barra de Navegação */
 header {
-    background: #5c3b24;
-    color: white;
+    background: #ffffff;
+    color: #4a3b32;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 50px;
+    padding: 20px 8%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 700;
 }
 
 nav a {
-    color: white;
+    color: #6d5444;
     text-decoration: none;
-    margin-left: 20px;
+    margin-left: 25px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s ease;
 }
 
 nav a:hover {
-    color: #d8a25e;
+    color: #c08261;
 }
 
+/* 2. Seção Hero */
 .hero {
     text-align: center;
-    padding: 80px 20px;
-    background: #d8c3a5;
+    padding: 180px 20px 120px 20px;
+    background: linear-gradient(135deg, #f3ece3 0%, #e7dec3 100%);
 }
 
 .hero h2 {
-    font-size: 40px;
+    font-size: 46px;
+    color: #3d2f26;
     margin-bottom: 15px;
+    font-weight: 800;
 }
 
 .hero p {
-    margin-bottom: 20px;
+    font-size: 18px;
+    color: #6d5444;
+    margin-bottom: 30px;
 }
 
 .btn {
-    display: inline-block; /* Garante o alinhamento correto do botão */
-    background: #5c3b24;
-    color: white;
-    padding: 12px 25px;
+    display: inline-block;
+    background: #4a3b32;
+    color: #ffffff;
+    padding: 14px 35px;
     text-decoration: none;
-    border-radius: 5px;
-    transition: background 0.3s; /* Deixa a mudança de cor mais suave */
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(74, 59, 50, 0.2);
+    transition: all 0.3s ease;
 }
 
 .btn:hover {
-    background: #7a4c2f;
+    background: #c08261;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(192, 130, 97, 0.3);
 }
 
-/* Centraliza o título "Nosso Menu" acima dos cards */
-.menu {
+/* 3. Seção Sobre Nós */
+.sobre-secao {
+    background: #ffffff;
+    padding: 90px 20px;
     text-align: center;
-    padding: 50px;
+}
+
+.sobre-conteudo {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.sobre-secao h2 {
+    font-size: 32px;
+    color: #3d2f26;
+    margin-bottom: 25px;
+}
+
+.sobre-conteudo p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #6d5444;
+    margin-bottom: 20px;
+}
+
+/* 4. Seção do Cardápio */
+.menu {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 90px 20px;
+    text-align: center;
 }
 
 .menu h2 {
-    margin-bottom: 30px;
-    color: #5c3b24;
+    font-size: 35px;
+    color: #3d2f26;
+    margin-bottom: 20px;
 }
 
-/* Container para alinhar os cards lado a lado */
+.categoria-titulo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #c08261;
+    text-align: left;
+    max-width: 930px;
+    margin: 40px auto 20px auto;
+    border-bottom: 2px solid #f3ece3;
+    padding-bottom: 5px;
+}
+
 .menu-grid {
     display: flex;
     justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap; /* Garante que os cards quebrem de linha em telas menores */
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
 }
 
 .card {
-    background: white;
-    padding: 25px;
-    width: 200px;
+    background: #ffffff;
+    padding: 30px 20px;
+    width: 210px;
     text-align: center;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    border: 1px solid #f3ece3;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(74, 59, 50, 0.06);
 }
 
 .card h3 {
+    font-size: 18px;
     margin-bottom: 10px;
-    color: #5c3b24;
+    color: #3d2f26;
 }
 
-footer {
-    background: #5c3b24;
-    color: white;
+.card p {
+    font-size: 16px;
+    font-weight: 700;
+    color: #c08261;
+}
+
+/* 5. Seção de Contato */
+.contato-secao {
+    background: #f3ece3;
+    padding: 90px 20px;
     text-align: center;
-    padding: 20px;
+}
+
+.contato-secao h2 {
+    font-size: 32px;
+    color: #3d2f26;
+    margin-bottom: 40px;
+}
+
+.contato-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contato-card {
+    background: #ffffff;
+    padding: 30px;
+    width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.contato-card h3 {
+    margin-bottom: 15px;
+    color: #3d2f26;
+}
+
+.contato-card p {
+    color: #6d5444;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+/* 6. Rodapé */
+footer {
+    background: #3d2f26;
+    color: #e7dec3;
+    text-align: center;
+    padding: 35px;
+    font-size: 14px;
 }
